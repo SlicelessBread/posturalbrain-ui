@@ -97,6 +97,18 @@ test('BottomNav: an empty list draws an empty bar, and only the current section 
   assert.match(nav, /^<nav class="pb-bottomnav" aria-label="Sezioni" style="--pb-count:2;--pb-index:1">/);
   assert.match(html(ui.BottomNav, { items: [{ href: '/a', label: 'A', icon: 'house' }] }), /style="--pb-count:1">/);
   assert.match(nav, /<a href="\/b" aria-current="page"><svg[^>]*>.*?<\/svg><span>B<\/span><\/a>/);
+
+  // Without progress, alert or note a destination draws only its icon and label.
+  assert.doesNotMatch(nav, /pb-bottomnav__progress|pb-dot|pb-sr-only/);
+});
+
+test('BottomNav: work in a section shows as a bar, a problem as a dot, and both are said in words', () => {
+  const nav = html(ui.BottomNav, { items: [{ href: '/', label: 'Nuovo', icon: 'plus', progress: 0.42, note: 'caricamento al 42%' }, { href: '/post', label: 'Post', icon: 'film', alert: true, note: 'caricamento non riuscito' }] });
+  assert.match(nav, /<span>Nuovo<\/span><span class="pb-sr-only">, caricamento al 42%<\/span><i class="pb-bottomnav__progress" aria-hidden="true" style="--value:0.42"><i><\/i><\/i><\/a>/);
+  assert.match(nav, /<span>Post<\/span><span class="pb-sr-only">, caricamento non riuscito<\/span><span class="pb-dot" aria-hidden="true"><\/span><\/a>/);
+  // The bar is never empty below nothing nor overfull: the share is kept between 0 and 1.
+  assert.match(html(ui.BottomNav, { items: [{ href: '/', label: 'A', icon: 'plus', progress: 3 }] }), /--value:1"/);
+  assert.match(html(ui.BottomNav, { items: [{ href: '/', label: 'A', icon: 'plus', progress: 0 }] }), /--value:0"/);
 });
 
 test('Tabs: only the chosen tab is in the Tab order, the first one when nothing matches', () => {
