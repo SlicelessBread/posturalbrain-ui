@@ -488,6 +488,38 @@ html:has(> .pb-app) {
 }
 
 .pb-bottomnav > a[aria-current="page"] { color: var(--accent); }
+
+/* Work going on in a section (an upload): a thin bar along the bottom of the icon's pill. */
+.pb-bottomnav__progress {
+  position: absolute;
+  top: calc((var(--nav-h) - 50px) / 2 + 27px);
+  left: calc(50% - 14px);
+  width: 28px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--glass-border);
+}
+
+.pb-bottomnav__progress > i {
+  display: block;
+  width: calc(var(--value, 0) * 100%);
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent-strong);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pb-bottomnav__progress > i { transition: width var(--pb-duration) var(--pb-ease); }
+}
+
+/* Something waits to be seen in a section: the dot sits on the icon's top right corner. */
+.pb-bottomnav > a > .pb-dot {
+  position: absolute;
+  top: calc((var(--nav-h) - 50px) / 2 + 2px);
+  left: calc(50% + 8px);
+  box-shadow: 0 0 0 2px var(--bg-1);
+}
 .pb-bottomnav > a:focus-visible { outline-offset: -4px; }
 
 .pb-tabs {

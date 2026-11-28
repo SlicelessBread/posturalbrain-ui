@@ -1,8 +1,11 @@
 # Marchio
 
-L'icona attuale dell'app, copiata da POSTURALBRAIN così com'è: una colonna vertebrale stilizzata su fondo blu sfumato.
+Le icone delle app. Quella del Client Manager è copiata da POSTURALBRAIN così com'è: una colonna vertebrale stilizzata su fondo blu sfumato.
 
 - `icon.svg`: versione vettoriale, a colori propri. Si usa come icona dell'app e nella schermata di accesso. Non ricolorarla e non ritagliarla.
 - `icon-512.png`: la stessa icona a 512 px per il telefono (icona sulla schermata principale).
+- `sociall.svg` e `sociall-512.png`: l'icona di SociAll, l'app per pubblicare i video. Stesso fondo e stessi colori,
+  con un aeroplanino di carta al posto della colonna, tutto dentro il cerchio centrale (va bene anche dove il
+  telefono ritaglia l'icona a cerchio). Il PNG è quadrato pieno: gli angoli li arrotonda il telefono.
 
-È provvisoria: le grafiche dello studio cambieranno e questa cartella verrà sostituita. Non esiste ancora un logo con il nome: dove serve il nome, si scrive in `text-display` senza disegnarlo.
+Sono provvisorie: le grafiche dello studio cambieranno e questa cartella verrà sostituita. Non esiste ancora un logo con il nome: dove serve il nome, si scrive in `text-display` senza disegnarlo.
