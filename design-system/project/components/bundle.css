@@ -856,20 +856,17 @@ a.pb-list-row:focus-visible { outline-offset: -3px; }
 .pb-tree-row__main:active { background: var(--glass-strong); }
 
 .pb-tree-row__title { overflow-wrap: anywhere; }
-.pb-tree-row__title > .pb-icon { vertical-align: -2px; color: var(--text-2); }
+.pb-tree-row__title > .pb-icon { display: inline-block; margin-left: 2px; vertical-align: -3px; color: var(--text-2); }
 
-.pb-tree-row__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--space-1);
-  color: var(--text-2);
-}
+/* Plain text that wraps like a sentence: the dot stays with the word after it. */
+.pb-tree-row__meta { color: var(--text-2); }
 
 .pb-tree-row__state {
-  flex: none;
+  display: inline-block;
   width: 8px;
   height: 8px;
+  margin-right: 6px;
+  vertical-align: 1px;
   border-radius: var(--radius-pill);
   background: var(--text-3);
 }
