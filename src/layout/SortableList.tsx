@@ -1,6 +1,6 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { cx } from '../cx';
 import { Icon } from '../Icon';
 import type { StyleWithVars } from '../types';
@@ -54,6 +54,21 @@ export function SortableList<T>({ items, keyOf, children, onMove, disabled, labe
   // A handle moved by the keyboard keeps the focus where the item went.
   const refocus = useRef<string | number | null>(null);
   const scrolling = useRef<number | null>(null);
+  const dragging = useRef(false);
+  dragging.current = drag !== null;
+
+  // The page must never keep scrolling by itself once the list is gone.
+  useEffect(() => stopScrolling, []);
+
+  // A drag is measured on the items as they were when it began: if they change under the finger (the
+  // app refreshed them) or the order can no longer be changed, the drag is dropped, never applied to
+  // another item. The handle may be gone, so its own events would never end it.
+  const keys = items.map((item) => String(keyOf(item))).join('\u0000');
+  useLayoutEffect(() => {
+    if (!dragging.current) return;
+    stopScrolling();
+    setDrag(null);
+  }, [keys, disabled]);
 
   useLayoutEffect(() => {
     if (refocus.current === null) return;
@@ -102,6 +117,7 @@ export function SortableList<T>({ items, keyOf, children, onMove, disabled, labe
     const step = y < EDGE ? -SCROLL_STEP : y > window.innerHeight - EDGE ? SCROLL_STEP : 0;
     if (step === 0) return;
     const tick = () => {
+      if (!dragging.current) return stopScrolling();
       window.scrollBy(0, step);
       follow(y);
       scrolling.current = requestAnimationFrame(tick);

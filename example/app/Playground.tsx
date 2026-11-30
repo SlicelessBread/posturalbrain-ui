@@ -66,6 +66,7 @@ export function Playground() {
       <SortableList items={order} keyOf={(item) => item} onMove={moveItem} label="Moduli in ordine">
         {(item, handle) => <TreeRow title={item} published={item !== 'Tre'} handle={handle(`Sposta ${item}`)} />}
       </SortableList>
+      <Button onClick={() => setOrder((items) => ['Nuovo', ...items.filter((item) => item !== 'Nuovo')])}>Aggiungi in cima</Button>
       <Button onClick={() => setSheet(true)}>Apri il foglio</Button>
       <Button variant="danger" icon="trash-2" onClick={() => setConfirm(true)}>Elimina paziente</Button>
 

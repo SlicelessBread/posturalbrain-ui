@@ -474,6 +474,16 @@ test('a sortable list: the handle drags a row past others, the arrows move it on
   await page.keyboard.press('ArrowUp');
   assert.equal((await state(page)).order, 'Uno,Due,Tre,Quattro', 'the first row stays first');
 
+  // The app refreshes the items under the finger: the drag is dropped, never applied to another row.
+  const two = await handle('Due').boundingBox();
+  await page.mouse.move(two.x + two.width / 2, two.y + two.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(two.x + two.width / 2, two.y + two.height * 3, { steps: 6 });
+  await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent === 'Aggiungi in cima').click());
+  assert.equal(await page.locator('li[data-dragging]').count(), 0);
+  await page.mouse.up();
+  assert.equal((await state(page)).order, 'Nuovo,Uno,Due,Tre,Quattro');
+
   assert.deepEqual(errors, []);
   await context.close();
 });
