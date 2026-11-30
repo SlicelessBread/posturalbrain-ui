@@ -91,6 +91,7 @@ export type { MonthCell } from './calendar/MonthGrid';
 export { VideoCard } from './media/VideoCard';
 export { VideoPlayer } from './media/VideoPlayer';
 export { UploadZone } from './media/UploadZone';
+export { ModuleCard } from './media/ModuleCard';
 export { PlatformStatus } from './media/PlatformStatus';
 export type { PublishStatus } from './media/PlatformStatus';
 

@@ -316,3 +316,11 @@ test('SortableList: one item per entry, keyed; handles named by the caller, and 
   assert.doesNotMatch(list({ disabled: true }), /pb-sortable__handle/);
   assert.match(list(), /<span class="pb-sr-only" aria-live="polite"><\/span>$/);
 });
+
+test('ModuleCard: a link only when it goes somewhere, a plain ground without a picture, a lock said in words', () => {
+  assert.match(html(ui.ModuleCard, { title: 'Esercizi', href: '/m/1' }), /^<a class="pb-module-card" href="\/m\/1">/);
+  assert.match(html(ui.ModuleCard, { title: 'Esercizi' }), /^<div class="pb-module-card"><span class="pb-module-card__media"><svg class="pb-icon pb-icon--lg"/);
+  assert.match(html(ui.ModuleCard, { title: 'Esercizi', image: h('img', { alt: '', src: 'x.jpg' }) }), /pb-module-card__media"><img alt="" src="x.jpg"\/>/);
+  assert.match(html(ui.ModuleCard, { title: 'Esercizi', locked: true }), /<span class="pb-sr-only">Riservato<\/span>/);
+  assert.doesNotMatch(html(ui.ModuleCard, { title: 'Esercizi' }), /subtitle|lock/);
+});
