@@ -290,3 +290,29 @@ test('PlatformStatus words each status; LoginScreen is a frame for the app\'s ow
   assert.equal(html(ui.LoginForm, null, h(ui.LoginDivider)), '<form class="pb-login__form pb-stack"><span class="pb-login__or text-caption">oppure</span></form>');
   assert.match(html(ui.LoginScreen, { title: 'SociAll', mark: 'send' }, 'x'), /^<main class="pb-login"><span class="pb-login__mark" aria-hidden="true"><svg class="pb-icon pb-icon--lg"/);
 });
+
+test('UploadZone: several files may be chosen only when asked', () => {
+  assert.match(html(ui.UploadZone, { status: 'idle', title: 't', multiple: true }), /<input class="pb-sr-only" type="file" multiple="" data-pb-compact=""\/>/);
+  assert.doesNotMatch(html(ui.UploadZone, { status: 'idle', title: 't' }), /multiple/);
+});
+
+test('TreeRow: the state in words, an arrow only for what holds something, named after its item; a lock said in words', () => {
+  const row = (props) => html(ui.TreeRow, { title: 'Respirazione', ...props });
+  assert.match(row({ published: true }), /pb-tree-row__state pb-tree-row__state--on" aria-hidden="true"><\/span>Pubblicato</);
+  assert.match(row({ published: false, meta: '3 contenuti' }), /pb-tree-row__state" aria-hidden="true"><\/span>Non pubblicato · 3 contenuti</);
+  assert.match(row({ published: true }), /pb-tree-row__spacer/);
+  assert.doesNotMatch(row({ published: true }), /aria-expanded/);
+  assert.match(row({ published: true, expanded: false }), /aria-expanded="false" aria-label="Apri «Respirazione»"/);
+  assert.match(row({ published: true, expanded: true }), /aria-expanded="true" aria-label="Chiudi «Respirazione»"/);
+  assert.match(row({ published: true, locked: true }), /<span class="pb-sr-only">, Riservato<\/span>/);
+  assert.match(row({ published: true, level: 2 }), /^<div class="pb-tree-row pb-tree-row--level-2">/);
+});
+
+test('SortableList: one item per entry, keyed; handles named by the caller, and none while the order cannot change', () => {
+  const list = (props) =>
+    html(ui.SortableList, { items: ['a', 'b'], keyOf: (x) => x, onMove: () => {}, label: 'Moduli', children: (x, handle) => h('span', null, x, handle(`Sposta ${x}`)), ...props });
+  assert.match(list(), /^<ul class="pb-sortable" aria-label="Moduli"><li data-key="a"><span>a<button type="button" class="pb-sortable__handle" aria-label="Sposta a">/);
+  assert.equal((list().match(/pb-sortable__handle/g) ?? []).length, 2);
+  assert.doesNotMatch(list({ disabled: true }), /pb-sortable__handle/);
+  assert.match(list(), /<span class="pb-sr-only" aria-live="polite"><\/span>$/);
+});

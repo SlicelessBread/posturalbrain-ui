@@ -908,6 +908,133 @@ a.pb-list-row:focus-visible { outline-offset: -3px; }
 
 .pb-list-row__status { margin-top: var(--space-1); }
 
+/* A list put in order by hand (SortableList) holding the rows of a tree (TreeRow). The outer list is one
+   glass panel; a list inside an item is part of it, separated by a hairline. */
+.pb-sortable {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  list-style: none;
+}
+
+.pb-sortable .pb-sortable {
+  overflow: visible;
+  border: 0;
+  border-top: 1px solid var(--glass-border);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.pb-sortable > li + li { border-top: 1px solid var(--glass-border); }
+
+/* Where a row stands while one is dragged: the dragged one follows the finger, the others make room.
+   This follows the hand, so it holds with reduced motion too; only the making room is eased, below. */
+.pb-sortable > li { position: relative; translate: 0 var(--pb-shift, 0); }
+.pb-sortable[data-sorting] { user-select: none; -webkit-user-select: none; }
+
+.pb-sortable > li[data-dragging] {
+  z-index: 1;
+  background: var(--bg-1);
+  box-shadow: var(--shadow-2);
+}
+
+.pb-sortable__handle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  cursor: grab;
+  /* The finger on the handle moves the row, not the page; no menu, no text selection on a long press. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.pb-sortable[data-sorting] .pb-sortable__handle { cursor: grabbing; }
+
+.pb-tree-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 64px;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-1);
+}
+
+.pb-tree-row--level-1 { padding-left: var(--space-6); }
+.pb-tree-row--level-2 { padding-left: calc(var(--space-6) * 2); }
+
+.pb-tree-row__spacer { flex: none; width: var(--tap-min); }
+
+.pb-tree-row__toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.pb-tree-row__toggle[aria-expanded="true"] > .pb-icon { rotate: 90deg; }
+
+.pb-tree-row__main {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--pb-duration) var(--pb-ease);
+}
+
+.pb-tree-row__main:active { background: var(--glass-strong); }
+
+.pb-tree-row__title { overflow-wrap: anywhere; }
+.pb-tree-row__title > .pb-icon { vertical-align: -2px; color: var(--text-2); }
+
+.pb-tree-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-1);
+  color: var(--text-2);
+}
+
+.pb-tree-row__state {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--text-3);
+}
+
+.pb-tree-row__state--on { background: var(--ok); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pb-sortable[data-sorting] > li:not([data-dragging]) { transition: translate var(--pb-duration) var(--pb-ease); }
+  .pb-tree-row__toggle > .pb-icon { transition: rotate var(--pb-duration) var(--pb-ease); }
+}
+
 .pb-list-row__trail {
   display: flex;
   align-items: center;

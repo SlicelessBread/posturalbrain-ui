@@ -19,6 +19,10 @@ type UploadZoneProps = {
   accept?: string;
   /** A file was chosen or dropped. A dropped file is not filtered by `accept`: check its type and size here. */
   onFile?: (file: File) => void;
+  /** Several files may be chosen at once; they all arrive in `onFiles`, in the order given. */
+  multiple?: boolean;
+  /** The files chosen or dropped, with `multiple`. */
+  onFiles?: (files: File[]) => void;
   /** The name of the file; or, in the `error` status, what went wrong. */
   name?: ReactNode;
   /** Size, progress in words, or how to recover. */
@@ -36,7 +40,7 @@ type UploadZoneProps = {
 const ICONS: Record<Exclude<UploadZoneProps['status'], 'idle'>, IconName> = { uploading: 'film', done: 'circle-check', error: 'circle-alert' };
 
 /** Where a file is chosen, and where its upload is followed to the end. */
-export function UploadZone({ status, title, hint, dropTitle, accept, onFile, name, detail, progress, progressLabel = 'Caricamento', action, dragging, className }: UploadZoneProps) {
+export function UploadZone({ status, title, hint, dropTitle, accept, onFile, multiple, onFiles, name, detail, progress, progressLabel = 'Caricamento', action, dragging, className }: UploadZoneProps) {
   const [over, setOver] = useState(false);
 
   if (status !== 'idle') {
@@ -58,11 +62,18 @@ export function UploadZone({ status, title, hint, dropTitle, accept, onFile, nam
 
   const target = dragging ?? over;
 
+  function hand(files: File[]) {
+    if (files.length === 0) return;
+    if (multiple) onFiles?.(files);
+    else onFile?.(files[0]);
+  }
+
   function onChange(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    // Empty the input, so choosing the same file again is reported again.
+    // Read the files before emptying the input, which empties its list too; emptied, choosing the
+    // same file again is reported again.
+    const files = [...(event.target.files ?? [])];
+    hand(files);
     event.target.value = '';
-    if (file) onFile?.(file);
   }
 
   function onDragOver(event: DragEvent<HTMLLabelElement>) {
@@ -80,14 +91,13 @@ export function UploadZone({ status, title, hint, dropTitle, accept, onFile, nam
   function onDrop(event: DragEvent<HTMLLabelElement>) {
     event.preventDefault();
     setOver(false);
-    const file = event.dataTransfer.files[0];
-    if (file) onFile?.(file);
+    hand([...event.dataTransfer.files]);
   }
 
   return (
     <label className={cx('pb-upload', target ? 'pb-upload--dragging' : 'pb-upload--idle', className)} onDragEnter={onDragOver} onDragOver={onDragOver} onDragLeave={onDragLeave} onDrop={onDrop}>
       {/* data-pb-compact: the input is hidden, the whole zone is the tap target. */}
-      <input className="pb-sr-only" type="file" accept={accept} data-pb-compact="" onChange={onChange} />
+      <input className="pb-sr-only" type="file" accept={accept} multiple={multiple} data-pb-compact="" onChange={onChange} />
       <span className="pb-upload__icon" aria-hidden="true"><Icon name="upload" /></span>
       <strong className="text-body-strong">{target ? (dropTitle ?? title) : title}</strong>
       {hint && !target ? <span className="text-label pb-muted">{hint}</span> : null}

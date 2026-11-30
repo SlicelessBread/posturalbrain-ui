@@ -14,6 +14,7 @@ export { Grid2 } from './layout/Grid2';
 export { Page } from './layout/Page';
 export { Frame } from './layout/Frame';
 export { List } from './layout/List';
+export { SortableList } from './layout/SortableList';
 
 export { Button } from './actions/Button';
 export type { ButtonProps } from './actions/Button';
@@ -52,6 +53,7 @@ export { Card } from './surfaces/Card';
 export { StatCard } from './surfaces/StatCard';
 export { MiniStat } from './surfaces/MiniStat';
 export { ListRow } from './surfaces/ListRow';
+export { TreeRow } from './surfaces/TreeRow';
 export { Avatar } from './surfaces/Avatar';
 export { SectionTitle } from './surfaces/SectionTitle';
 export { KeyValue } from './surfaces/KeyValue';
