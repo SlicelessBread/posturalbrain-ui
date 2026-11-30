@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button, ConfirmDialog, DayList, DayListDay, EventChip, List, MoneyField, SearchField, SectionTitle, Segmented, Sheet, Stack, Switch, Tabs, TextField, Toast, UploadZone, WeekColumns, type WeekDay } from 'posturalbrain-ui';
+import { Button, ConfirmDialog, DayList, DayListDay, EventChip, List, MoneyField, SearchField, SectionTitle, Segmented, Sheet, SortableList, Stack, Switch, Tabs, TextField, Toast, TreeRow, UploadZone, WeekColumns, type WeekDay } from 'posturalbrain-ui';
 
 const week: WeekDay[] = [
   { id: 'lun', weekday: 'Lun', day: 30, label: 'Lunedì 30 novembre, oggi, 1 evento', today: true, events: [{ kind: 'due', text: 'AC' }] },
@@ -30,6 +30,13 @@ export function Playground() {
   // The app may refuse a dismissal (unsaved changes): the sheet must come back.
   const [guard, setGuard] = useState(false);
   const [refusals, setRefusals] = useState(0);
+  const [order, setOrder] = useState(['Uno', 'Due', 'Tre', 'Quattro']);
+  const moveItem = (from: number, to: number) =>
+    setOrder((items) => {
+      const next = [...items];
+      next.splice(to, 0, ...next.splice(from, 1));
+      return next;
+    });
 
   return (
     <Stack>
@@ -56,6 +63,10 @@ export function Playground() {
         name={file}
         action={<Button size="small" onClick={() => setFile('')}>Sostituisci</Button>}
       />
+      <SortableList items={order} keyOf={(item) => item} onMove={moveItem} label="Moduli in ordine">
+        {(item, handle) => <TreeRow title={item} published={item !== 'Tre'} handle={handle(`Sposta ${item}`)} />}
+      </SortableList>
+      <Button onClick={() => setOrder((items) => ['Nuovo', ...items.filter((item) => item !== 'Nuovo')])}>Aggiungi in cima</Button>
       <Button onClick={() => setSheet(true)}>Apri il foglio</Button>
       <Button variant="danger" icon="trash-2" onClick={() => setConfirm(true)}>Elimina paziente</Button>
 
@@ -94,7 +105,7 @@ export function Playground() {
       <Button onClick={() => setToast((shown) => !shown)}>{toast ? "Nascondi l'avviso" : "Mostra l'avviso"}</Button>
       <Toast open={toast} tone="ok">Collaboratore salvato</Toast>
 
-      <p id="state" className="text-caption pb-subtle" data-view={view} data-tab={tab} data-notify={String(notify)} data-query={query} data-day={day} data-file={file} data-sheet={String(sheet)} data-closes={closes} data-refusals={refusals} data-outcome={outcome}>
+      <p id="state" className="text-caption pb-subtle" data-view={view} data-tab={tab} data-notify={String(notify)} data-query={query} data-day={day} data-file={file} data-order={order.join(',')} data-sheet={String(sheet)} data-closes={closes} data-refusals={refusals} data-outcome={outcome}>
         Stato per la prova automatica
       </p>
     </Stack>

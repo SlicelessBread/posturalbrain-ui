@@ -450,3 +450,40 @@ test('what happens inside the sheet does not close it, and a refused dismissal b
   assert.deepEqual(errors, []);
   await context.close();
 });
+
+test('a sortable list: the handle drags a row past others, the arrows move it one place and keep the focus', async () => {
+  const { page, errors, context } = await open();
+  const handle = (name) => page.getByRole('button', { name: `Sposta ${name}` });
+  await handle('Uno').scrollIntoViewIfNeeded();
+  const from = await handle('Uno').boundingBox();
+  const three = await handle('Tre').boundingBox();
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  // In steps, as a finger would: the row follows and the others make room.
+  await page.mouse.move(from.x + from.width / 2, three.y + three.height / 2 + 10, { steps: 8 });
+  assert.notEqual(await page.locator('li[data-dragging]').count(), 0, 'the row is being dragged');
+  await page.mouse.up();
+  assert.equal((await state(page)).order, 'Due,Tre,Uno,Quattro');
+  assert.equal(await page.locator('li[data-dragging]').count(), 0);
+
+  await handle('Uno').focus();
+  await page.keyboard.press('ArrowUp');
+  assert.equal((await state(page)).order, 'Due,Uno,Tre,Quattro');
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Sposta Uno', 'the focus follows the row');
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowUp');
+  assert.equal((await state(page)).order, 'Uno,Due,Tre,Quattro', 'the first row stays first');
+
+  // The app refreshes the items under the finger: the drag is dropped, never applied to another row.
+  const two = await handle('Due').boundingBox();
+  await page.mouse.move(two.x + two.width / 2, two.y + two.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(two.x + two.width / 2, two.y + two.height * 3, { steps: 6 });
+  await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent === 'Aggiungi in cima').click());
+  assert.equal(await page.locator('li[data-dragging]').count(), 0);
+  await page.mouse.up();
+  assert.equal((await state(page)).order, 'Nuovo,Uno,Due,Tre,Quattro');
+
+  assert.deepEqual(errors, []);
+  await context.close();
+});
