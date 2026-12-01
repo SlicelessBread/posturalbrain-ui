@@ -15,6 +15,7 @@ export { Page } from './layout/Page';
 export { Frame } from './layout/Frame';
 export { List } from './layout/List';
 export { SortableList } from './layout/SortableList';
+export { ViewportRepair } from './layout/ViewportRepair';
 
 export { Button } from './actions/Button';
 export type { ButtonProps } from './actions/Button';

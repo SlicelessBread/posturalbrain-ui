@@ -1501,6 +1501,12 @@ dialog.pb-dialog:not([open]) { display: none; }
 .pb-sheet::backdrop,
 .pb-dialog::backdrop { background: transparent; }
 
+/* A sheet takes the focus itself as it opens (its first button would show the focus ring in Safari). */
+.pb-sheet:focus-visible { outline: none; }
+
+/* ViewportRepair: the page is taken out of layout for one instant, so iOS measures the screen again. */
+html[data-pb-reflow] { display: none; }
+
 .pb-sheet__grabber {
   align-self: center;
   flex: none;
@@ -1518,8 +1524,12 @@ dialog.pb-dialog:not([open]) { display: none; }
   padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
 }
 
+/* `auto`, never a zero basis: the sheet has no height of its own (only a maximum), and Safari takes a
+   zero basis literally there, leaving the body as tall as its padding. `min-height: 0` still lets a long
+   body shrink below its content and scroll. */
 .pb-sheet__body {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   padding: var(--space-2) var(--space-5) var(--space-5);
   -webkit-overflow-scrolling: touch;

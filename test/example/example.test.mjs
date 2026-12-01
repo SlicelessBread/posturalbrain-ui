@@ -211,6 +211,72 @@ test('the sheet: Esc and a tap outside close it once each, the veil follows it, 
   await context.close();
 });
 
+test('the sheet takes the focus itself as it opens, and Tab reaches its close button', async () => {
+  const { page, errors, context } = await open();
+  await page.getByRole('button', { name: 'Apri il foglio' }).click();
+  const sheet = page.locator('dialog.pb-sheet');
+  await sheet.getByRole('heading', { name: 'Aggiungi collaboratore' }).waitFor();
+  assert.equal(await sheet.evaluate((d) => document.activeElement === d), true, 'the focus is not on the sheet');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Chiudi');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+// Counts the times ViewportRepair took the page out of layout.
+const watchReflows = (page) => page.evaluate(() => {
+  window.__reflows = 0;
+  // oldValue null: the attribute was added (its removal records the old empty value).
+  new MutationObserver((records) => {
+    window.__reflows += records.filter((r) => r.oldValue === null).length;
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-pb-reflow'], attributeOldValue: true });
+});
+const reflows = (page) => page.evaluate(() => window.__reflows);
+
+async function openAsApp({ standalone = true } = {}) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  // Chromium cannot emulate display-mode; iOS also says it through navigator.standalone, which can be set.
+  if (standalone) await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'standalone', { get: () => true }));
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(server.url, { waitUntil: 'networkidle' });
+  await watchReflows(page);
+  return { page, errors, context };
+}
+
+/** The keyboard opens on a field, the screen comes back shorter by `lost` pixels, the keyboard closes. */
+async function typeAndLeave(page, lost) {
+  await page.getByRole('searchbox').first().focus();
+  if (lost) await page.setViewportSize({ width: 390, height: 844 - lost });
+  await page.getByRole('searchbox').first().blur();
+  await page.waitForTimeout(400);
+}
+
+test('ViewportRepair: in the installed app, a screen left short after the keyboard is measured again, once', async () => {
+  const { page, errors, context } = await openAsApp();
+  assert.equal(await page.evaluate(() => navigator.standalone), true);
+  await typeAndLeave(page, 0);
+  assert.equal(await reflows(page), 0, 'the screen was right: nothing to repair');
+  await typeAndLeave(page, 50);
+  assert.equal(await reflows(page), 1);
+  assert.equal(await page.evaluate(() => document.documentElement.hasAttribute('data-pb-reflow')), false, 'the page is left out of layout');
+  // Still short with no new keyboard: a repair that did not help is not repeated.
+  await page.evaluate(() => window.visualViewport.dispatchEvent(new Event('resize')));
+  await page.waitForTimeout(400);
+  assert.equal(await reflows(page), 1);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('ViewportRepair: in a browser tab it does nothing', async () => {
+  const { page, errors, context } = await openAsApp({ standalone: false });
+  await typeAndLeave(page, 50);
+  assert.equal(await reflows(page), 0);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
 test('the confirmation: it must be answered, the safe button has the focus, and confirming is not a cancel', async () => {
   const { page, errors, context } = await open();
   const dialog = page.getByRole('alertdialog', { name: 'Eliminare Paolo Rinaldi?' });
