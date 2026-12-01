@@ -306,6 +306,8 @@ html:has(> .pb-app) {
 
 .pb-muted { color: var(--text-2); }
 .pb-subtle { color: var(--text-3); }
+/* A text written by a person, its line breaks kept (a content's description). */
+.pb-text-lines { white-space: pre-line; overflow-wrap: anywhere; }
 .pb-num { font-variant-numeric: tabular-nums; }
 
 /* The scrolling content of a screen: side margins and room for the bottom bar. */
@@ -1396,6 +1398,10 @@ textarea.pb-input { resize: vertical; }
 
 .pb-check > input:checked::after { opacity: 1; scale: 1; }
 
+/* Some of what the box stands for is ticked (the input's `indeterminate`, set from code): a dash. */
+.pb-check > input:indeterminate { border-color: var(--accent-strong); background: var(--accent-strong); }
+.pb-check > input:indeterminate::after { top: 9.5px; left: 5px; width: 11px; height: 0; border-width: 0 0 2.5px 0; opacity: 1; rotate: 0deg; scale: 1; }
+
 .pb-check > input:disabled,
 .pb-check > input:disabled + * { opacity: 0.5; cursor: not-allowed; }
 
@@ -1934,6 +1940,8 @@ a.pb-video-card__thumb { color: var(--on-media); }
 }
 
 .pb-video-card__play > .pb-icon { margin-left: 2px; fill: currentColor; }
+/* The lock is drawn in outline, centred: it is not a triangle that needs nudging. */
+.pb-video-card__play--locked > .pb-icon { margin-left: 0; fill: none; }
 
 .pb-video-card__duration {
   position: absolute;
@@ -1970,6 +1978,7 @@ a.pb-video-card__thumb { color: var(--on-media); }
 /* The small thumbnail of a row has no room for a centred disc and the duration: the disc moves aside. */
 .pb-video-card--row .pb-video-card__play { place-self: center start; width: 32px; height: 32px; margin-left: var(--space-2); }
 .pb-video-card--row .pb-video-card__play > .pb-icon { width: 16px; height: 16px; margin-left: 1px; }
+.pb-video-card--row .pb-video-card__play--locked > .pb-icon { margin-left: 0; }
 
 /* A module of a library: a 16:9 picture over its title. */
 .pb-module-card {

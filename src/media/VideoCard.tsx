@@ -20,18 +20,27 @@ type VideoCardProps = {
   onToggleFavourite?: () => void;
   /** Thumbnail on the left and text on the right, for lists. */
   row?: boolean;
+  /** Not open to this person: a lock in place of the play button, no duration, named by `lockedLabel`. */
+  locked?: boolean;
+  lockedLabel?: string;
   labels?: { watch?: (title: string) => string; favourite?: (title: string) => string };
   className?: string;
 };
 
 /** A video in a library: its still, its title and whether it is a favourite. */
-export function VideoCard({ title, meta, duration, href, linkAs: Link = 'a', thumbnail, favourite, onToggleFavourite, row, labels, className }: VideoCardProps) {
+export function VideoCard({ title, meta, duration, href, linkAs: Link = 'a', thumbnail, favourite, onToggleFavourite, row, locked, lockedLabel = 'Riservato', labels, className }: VideoCardProps) {
   return (
     <article className={cx('pb-video-card', row && 'pb-video-card--row', className)}>
-      <Link className="pb-video-card__thumb" href={href} aria-label={labels?.watch ? labels.watch(title) : `Guarda: ${title}`}>
+      <Link
+        className="pb-video-card__thumb"
+        href={href}
+        aria-label={locked ? `${title}: ${lockedLabel}` : labels?.watch ? labels.watch(title) : `Guarda: ${title}`}
+      >
         {thumbnail}
-        <span className="pb-video-card__play" aria-hidden="true"><Icon name="play" /></span>
-        {duration ? <span className="pb-video-card__duration pb-num">{duration}</span> : null}
+        <span className={cx('pb-video-card__play', locked && 'pb-video-card__play--locked')} aria-hidden="true">
+          <Icon name={locked ? 'lock' : 'play'} />
+        </span>
+        {duration && !locked ? <span className="pb-video-card__duration pb-num">{duration}</span> : null}
       </Link>
       <div className="pb-video-card__body">
         <h3 className="pb-video-card__title text-body-strong">{title}</h3>

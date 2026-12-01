@@ -9,3 +9,4 @@ La casella accende o spegne un'opzione dentro un modulo; vale quando si salva.
 - Un testo che descrive lo stato acceso, in forma affermativa («Rata già pagata», non «Non ancora pagata»).
 - Una seconda riga facoltativa dentro `pb-check__text` per dire cosa comporta.
 - Per un'opzione non disponibile, `disabled` e il motivo scritto nel testo.
+- Per una casella che sta per un gruppo (tutti i contenuti di un modulo) di cui solo alcuni sono spuntati, la proprietà `indeterminate` dell'input, impostata dal codice (`ref`): la casella mostra una lineetta. Spuntarla spunta tutto il gruppo.

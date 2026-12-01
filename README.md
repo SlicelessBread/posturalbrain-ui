@@ -85,7 +85,7 @@ export default function Pazienti() {
 - **Testi e cifre.** I componenti non formattano nulla: importi, date e testi arrivano già pronti dall'app. Le etichette che il componente possiede («Chiudi», «Annulla», «Oggi») sono in italiano e si possono sostituire.
 - **Icone.** `icon="plus"` disegna un'icona del pacchetto (l'elenco è il tipo `IconName`); in alternativa si passa un elemento proprio.
 - **Tema.** `ThemeSwitch` è il controllo pronto; `useTheme()` dà la scelta, il tema risultante e `setChoice`.
-- **Classi.** Dove un componente non arriva restano le classi del foglio di stile: `pb-muted`, `pb-subtle`, `pb-num`, `pb-sr-only` e gli stili di testo `text-title`, `text-section`, `text-label`…
+- **Classi.** Dove un componente non arriva restano le classi del foglio di stile: `pb-muted`, `pb-subtle`, `pb-num`, `pb-sr-only`, `pb-text-lines` (un testo scritto da una persona, con i suoi a capo) e gli stili di testo `text-title`, `text-section`, `text-label`…
 
 Ogni proprietà è descritta nel codice del componente (`src/`), e l'editor la mostra mentre si scrive.
 

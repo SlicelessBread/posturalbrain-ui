@@ -1,6 +1,6 @@
 import { Grid2, Stack, VideoCard } from '../src';
 
-export const card = { group: 'Video e file', height: 640, subtitle: 'In griglia, in riga, preferito, titolo lungo' };
+export const card = { group: 'Video e file', height: 640, subtitle: 'In griglia, in riga, preferito, titolo lungo, riservato' };
 
 export default function Example() {
   return (
@@ -17,6 +17,7 @@ export default function Example() {
         duration="1:08:40"
         favourite={false}
       />
+      <VideoCard row locked href="#" title="Allungamento dei flessori in quadrupedia" meta="Esercizi › Mobilità" duration="3:10" />
     </Stack>
   );
 }
