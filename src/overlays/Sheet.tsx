@@ -24,7 +24,7 @@ type SheetProps = {
 /** A panel that rises from the bottom for one short task. Focus stays inside it while it is open. */
 export function Sheet({ open, onClose, title, children, actions, closeLabel = 'Chiudi', modal = true, className }: SheetProps) {
   const titleId = useId();
-  const { veil, dialogProps, close, rendered } = useModalDialog({ open, modal, onDismiss: onClose, lightDismiss: true });
+  const { veil, dialogProps, close, rendered } = useModalDialog({ open, modal, onDismiss: onClose, lightDismiss: true, focusSelf: true });
   // On its way out the sheet keeps what it showed, even if the app has already cleared it.
   const shown = useHeld({ title, children, actions }, open);
   return (

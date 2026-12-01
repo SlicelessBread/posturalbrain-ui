@@ -12,6 +12,11 @@ type Options = {
   onDismiss: () => void;
   /** A tap outside closes the dialog. */
   lightDismiss: boolean;
+  /**
+   * The dialog itself takes the focus as it opens, instead of its first button: Safari would show that
+   * button's focus ring (a sheet's close button). Tab then reaches the buttons as usual.
+   */
+  focusSelf?: boolean;
 };
 
 /**
@@ -21,7 +26,7 @@ type Options = {
  * Closing takes two steps: `data-closing` goes on the dialog and on the veil, the stylesheet animates
  * them out, and the dialog is really closed when that has ended. `onDismiss` is called then.
  */
-export function useModalDialog({ open, modal, onDismiss, lightDismiss }: Options) {
+export function useModalDialog({ open, modal, onDismiss, lightDismiss, focusSelf = false }: Options) {
   const ref = useRef<HTMLDialogElement>(null);
   const veilRef = useRef<HTMLDivElement>(null);
   // Whether the modal dialog is really showing: it stays so during its exit, and the browser can close it on its own.
@@ -39,9 +44,10 @@ export function useModalDialog({ open, modal, onDismiss, lightDismiss }: Options
     if (!modal || !dialog) return;
     if (open && !dialog.open) {
       dialog.showModal();
+      if (focusSelf) dialog.focus();
       setShowing(true);
     }
-  }, [open, modal, showing]);
+  }, [open, modal, showing, focusSelf]);
 
   // An exit ends by really closing the dialog. One made by the app is called off if `open` comes back in time.
   useEffect(() => {
@@ -106,6 +112,7 @@ export function useModalDialog({ open, modal, onDismiss, lightDismiss }: Options
     'data-closing': marker,
     // On its way out it no longer answers: a second tap on its button must not repeat the action.
     inert: closing ? true : undefined,
+    tabIndex: focusSelf ? -1 : undefined,
     // Spread, so that it also compiles against React types that do not know `closedby` yet.
     ...(lightDismiss ? { closedby: 'any' as const } : {}),
   };
