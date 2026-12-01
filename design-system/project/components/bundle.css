@@ -1244,6 +1244,10 @@ textarea.pb-input { resize: vertical; }
 
 .pb-check > input:checked::after { opacity: 1; scale: 1; }
 
+/* Some of what the box stands for is ticked (the input's `indeterminate`, set from code): a dash. */
+.pb-check > input:indeterminate { border-color: var(--accent-strong); background: var(--accent-strong); }
+.pb-check > input:indeterminate::after { top: 9.5px; left: 5px; width: 11px; height: 0; border-width: 0 0 2.5px 0; opacity: 1; rotate: 0deg; scale: 1; }
+
 .pb-check > input:disabled,
 .pb-check > input:disabled + * { opacity: 0.5; cursor: not-allowed; }
 
