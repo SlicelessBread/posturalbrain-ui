@@ -6,10 +6,13 @@ import { useEffect } from 'react';
 // wait after the keyboard closes before looking (iOS settles its viewport in that time).
 const SLACK = 20;
 const WAIT = 150;
+// Inputs that never open the keyboard.
+const NO_KEYBOARD = new Set(['button', 'checkbox', 'color', 'file', 'image', 'radio', 'range', 'reset', 'submit']);
 
 /** Opened from the Home Screen icon, not in a browser tab: the only place where the fault was seen. */
 function standalone() {
-  return window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+  const ios = navigator as Navigator & { standalone?: boolean };
+  return window.matchMedia('(display-mode: standalone)').matches || ios.standalone === true;
 }
 
 /** A field that opens the keyboard has the focus. */
@@ -17,7 +20,7 @@ function typing() {
   const el = document.activeElement;
   if (!(el instanceof HTMLElement)) return false;
   if (el.isContentEditable || el instanceof HTMLTextAreaElement) return true;
-  return el instanceof HTMLInputElement && !['button', 'checkbox', 'color', 'file', 'image', 'radio', 'range', 'reset', 'submit'].includes(el.type);
+  return el instanceof HTMLInputElement && !NO_KEYBOARD.has(el.type);
 }
 
 /**
@@ -28,7 +31,8 @@ function typing() {
  * Draws nothing. It remembers the tallest height the window has had (for each orientation); when the
  * keyboard has closed and the window is still clearly shorter, it takes the page out of layout for one
  * instant (`data-pb-reflow` on <html>, hidden by the stylesheet), so iOS measures the screen again. Once
- * per closing of the keyboard; it does nothing when the height is right, and nothing in a browser tab.
+ * per closing of the keyboard, and only once no sheet or dialog is open; it does nothing when the height is
+ * right, and nothing in a browser tab.
  * Put it once in the frame of an installable app.
  */
 export function ViewportRepair(): null {
@@ -39,22 +43,40 @@ export function ViewportRepair(): null {
     // Set after a repair, cleared when the keyboard opens again or the app comes back: a repair that does
     // not help is not repeated.
     let repaired = false;
+    // An open sheet or dialog, waited for: taking the page out of layout would reset its scrolling and its motion.
+    let waitingOn: HTMLDialogElement | null = null;
 
-    const orientation = () => (window.innerWidth > window.innerHeight ? 'landscape' : 'portrait');
-    const remember = () => {
+    function orientation() {
+      return window.innerWidth > window.innerHeight ? 'landscape' : 'portrait';
+    }
+    function remember() {
       const side = orientation();
       tallest[side] = Math.max(tallest[side], window.innerHeight);
-    };
+    }
 
     function check() {
       timer = undefined;
       if (document.hidden || typing()) return;
-      if (window.innerHeight >= tallest[orientation()] - SLACK) return remember();
+      if (window.innerHeight >= tallest[orientation()] - SLACK) {
+        remember();
+        return;
+      }
       if (repaired) return;
+      const open = document.querySelector<HTMLDialogElement>('dialog[open]');
+      if (open) {
+        if (waitingOn !== open) {
+          waitingOn?.removeEventListener('close', later);
+          waitingOn = open;
+          open.addEventListener('close', later, { once: true });
+        }
+        return;
+      }
+      waitingOn = null;
       repaired = true;
       const root = document.documentElement;
       const { scrollX, scrollY } = window;
       root.setAttribute('data-pb-reflow', '');
+      // Reading a size forces the layout while the page is hidden: that is what makes iOS measure again.
       void root.offsetHeight;
       root.removeAttribute('data-pb-reflow');
       // Out of layout the page has no height: put it back where it was.
@@ -64,6 +86,7 @@ export function ViewportRepair(): null {
       clearTimeout(timer);
       timer = setTimeout(check, WAIT);
     }
+    // Focus moved: only a text field (the keyboard opening) allows a new repair.
     function keyboardOpens() {
       if (typing()) repaired = false;
     }
@@ -81,6 +104,7 @@ export function ViewportRepair(): null {
     window.visualViewport?.addEventListener('resize', later);
     return () => {
       clearTimeout(timer);
+      waitingOn?.removeEventListener('close', later);
       document.removeEventListener('focusin', keyboardOpens);
       document.removeEventListener('focusout', later);
       document.removeEventListener('visibilitychange', back);

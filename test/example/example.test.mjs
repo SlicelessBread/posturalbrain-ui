@@ -269,6 +269,24 @@ test('ViewportRepair: in the installed app, a screen left short after the keyboa
   await context.close();
 });
 
+test('ViewportRepair: with a sheet open it waits, and repairs once the sheet has closed', async () => {
+  const { page, errors, context } = await openAsApp();
+  await page.getByRole('button', { name: 'Apri il foglio' }).click();
+  const sheet = page.locator('dialog.pb-sheet');
+  const name = sheet.getByRole('textbox', { name: 'Nome e cognome' });
+  await name.focus();
+  await page.setViewportSize({ width: 390, height: 794 });
+  await name.blur();
+  await page.waitForTimeout(400);
+  assert.equal(await reflows(page), 0, 'the open sheet was taken out of layout');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('dialog.pb-sheet').open);
+  await page.waitForTimeout(400);
+  assert.equal(await reflows(page), 1);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
 test('ViewportRepair: in a browser tab it does nothing', async () => {
   const { page, errors, context } = await openAsApp({ standalone: false });
   await typeAndLeave(page, 50);

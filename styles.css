@@ -175,6 +175,9 @@ html:has(> .pb-app) {
   height: 100%;
 }
 
+/* ViewportRepair: the page is taken out of layout for one instant, so iOS measures the screen again. */
+html[data-pb-reflow] { display: none; }
+
 .pb-app {
   position: relative;
   isolation: isolate;
@@ -1657,9 +1660,6 @@ dialog.pb-dialog:not([open]) { display: none; }
 
 /* A sheet takes the focus itself as it opens (its first button would show the focus ring in Safari). */
 .pb-sheet:focus-visible { outline: none; }
-
-/* ViewportRepair: the page is taken out of layout for one instant, so iOS measures the screen again. */
-html[data-pb-reflow] { display: none; }
 
 .pb-sheet__grabber {
   align-self: center;
