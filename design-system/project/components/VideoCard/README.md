@@ -9,3 +9,4 @@ La scheda video presenta un esercizio: anteprima, durata, titolo e il cuore per 
 - `pb-video-card__title`: il titolo per intero; va a capo fino a tre righe, poi si tronca con i puntini.
 - `pb-video-card__meta`: la zona del corpo e la data di assegnazione.
 - `pb-video-card__fav`: un pulsante a icona con `aria-pressed` e un `aria-label` fisso che nomina il video («Nei preferiti: titolo»): è lo stato premuto a dire se lo è. Il cuore pieno è il preferito.
+- `locked` (`pb-video-card__play--locked`): un esercizio che questa persona non può ancora aprire. Al posto del triangolo c'è il lucchetto, la durata non compare e il link si chiama «titolo: Riservato» (`lockedLabel` cambia la parola). Il link resta: porta alla pagina che spiega come aprirlo. Come anteprima si usa l'immagine del modulo, mai un fotogramma del video, che mostrerebbe l'esercizio.

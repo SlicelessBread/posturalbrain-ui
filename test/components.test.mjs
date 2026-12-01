@@ -276,6 +276,11 @@ test('VideoPlayer: a real video replaces the placeholder; VideoCard states its f
   assert.match(fav, /class="pb-icon-btn pb-icon-btn--ghost pb-video-card__fav" aria-label="Nei preferiti: Mobilità" aria-pressed="true"/);
   assert.match(html(ui.VideoCard, { href: '/v/1', title: 'Mobilità', favourite: false }), /aria-label="Nei preferiti: Mobilità" aria-pressed="false"/);
   assert.doesNotMatch(html(ui.VideoCard, { href: '/v/1', title: 'Mobilità' }), /pb-video-card__fav/);
+  const locked = html(ui.VideoCard, { href: '/v/1', title: 'Mobilità', duration: '4:32', locked: true });
+  assert.match(locked, /aria-label="Mobilità: Riservato"/);
+  assert.match(locked, /pb-video-card__play--locked/);
+  assert.doesNotMatch(locked, /4:32/);
+  assert.match(html(ui.VideoCard, { href: '/v/1', title: 'Mobilità', locked: true, lockedLabel: 'Chiuso' }), /aria-label="Mobilità: Chiuso"/);
   assert.match(html(ui.VideoCard, { href: '/v/1', title: 'Mobilità', thumbnail: h('img', { src: '/t.jpg', alt: '' }) }), /aria-label="Guarda: Mobilità"><img src="\/t.jpg" alt=""\/><span class="pb-video-card__play"/);
 });
 

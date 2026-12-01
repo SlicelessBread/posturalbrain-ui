@@ -59,7 +59,7 @@ test('layout details: sign-in fills a real screen, a still unmeasured bar is not
     for (const width of [390, 375, 360, 320]) {
       await page.setViewportSize({ width, height: 700 });
       await page.setContent(doc(`<main class="pb-page">${body('VideoCard')}</main>`));
-      const apart = await page.evaluate(() => [...document.querySelectorAll('.pb-video-card')].map((card) => {
+      const apart = await page.evaluate(() => [...document.querySelectorAll('.pb-video-card:has(.pb-video-card__duration)')].map((card) => {
         card.querySelector('.pb-video-card__duration').textContent = '1:08:40';
         const a = card.querySelector('.pb-video-card__play').getBoundingClientRect();
         const b = card.querySelector('.pb-video-card__duration').getBoundingClientRect();
