@@ -187,6 +187,15 @@ test('a field with an error is marked invalid and its control points at the mess
   assert.match(html(ui.MoneyField, { label: 'Costo' }), /<input class="pb-input pb-num" type="text" inputMode="decimal" autoComplete="off" aria-labelledby="[^"]+"\/><span class="pb-input-group__suffix" aria-hidden="true">€<\/span>/i);
 });
 
+test('PasswordField: hidden, never corrected by the keyboard, with an eye that says its state', () => {
+  const out = html(ui.PasswordField, { label: 'Password', autoComplete: 'current-password' });
+  assert.match(out, /^<label class="pb-field"><span id="[^"]+" class="pb-field__label text-label">Password<\/span><span class="pb-input-group"><input class="pb-input" type="password" autoCapitalize="none" autoCorrect="off" spellCheck="false" autoComplete="current-password" aria-labelledby="[^"]+"\/>/i);
+  assert.match(out, /<button type="button" class="pb-icon-btn pb-icon-btn--ghost" aria-label="Mostra la password" aria-pressed="false">/);
+  // An error marks it like any field.
+  assert.match(html(ui.PasswordField, { label: 'Password', error: 'Manca' }), /^<label class="pb-field pb-field--invalid">.*aria-invalid="true"/);
+  assert.match(html(ui.PasswordField, { label: 'Password', showLabel: 'Mostra' }), /aria-label="Mostra"/);
+});
+
 test('SearchField offers to clear only when it can and there is something to clear', () => {
   const noop = () => {};
   const clear = /aria-label="Cancella la ricerca"/;
@@ -320,6 +329,27 @@ test('SortableList: one item per entry, keyed; handles named by the caller, and 
   assert.equal((list().match(/pb-sortable__handle/g) ?? []).length, 2);
   assert.doesNotMatch(list({ disabled: true }), /pb-sortable__handle/);
   assert.match(list(), /<span class="pb-sr-only" aria-live="polite"><\/span>$/);
+});
+
+test('VideoCard: a watched video has a tick and says so; a locked one never does', () => {
+  const seen = html(ui.VideoCard, { href: '/v/1', title: 'Mobilità', duration: '4:32', watched: true });
+  assert.match(seen, /aria-label="Guarda: Mobilità, già guardato"/);
+  assert.match(seen, /<span class="pb-video-card__watched" aria-hidden="true">/);
+  assert.match(html(ui.VideoCard, { href: '/v/1', title: 'Mobilità', watched: true, watchedLabel: 'visto', labels: { watch: (t) => `Apri: ${t}` } }), /aria-label="Apri: Mobilità, visto"/);
+  assert.doesNotMatch(html(ui.VideoCard, { href: '/v/1', title: 'Mobilità', watched: false }), /watched|guardato/);
+  assert.doesNotMatch(html(ui.VideoCard, { href: '/v/1', title: 'Mobilità', watched: true, locked: true }), /watched|guardato/);
+});
+
+test('ModuleCard: how far it is watched is a line for the eye and words for everyone', () => {
+  const out = html(ui.ModuleCard, { title: 'Respirazione', progress: { value: 3, max: 12, label: '3 di 12 guardati' } });
+  assert.match(out, /<span class="pb-module-card__progress text-caption"><span class="pb-progress pb-progress--thin" style="--value:0.25" aria-hidden="true"><span><\/span><\/span>3 di 12 guardati<\/span>/);
+  assert.match(html(ui.ModuleCard, { title: 'Vuoto', progress: { value: 0, max: 0, label: 'Niente da guardare' } }), /style="--value:0"/);
+  assert.doesNotMatch(html(ui.ModuleCard, { title: 'Esercizi' }), /progress/);
+});
+
+test('Stack: divided puts a hairline between its children', () => {
+  assert.equal(html(ui.Stack, { divided: true }, 'a'), '<div class="pb-stack pb-stack--divided">a</div>');
+  assert.equal(html(ui.Stack, {}, 'a'), '<div class="pb-stack">a</div>');
 });
 
 test('ModuleCard: a link only when it goes somewhere, a plain ground without a picture, a lock said in words', () => {

@@ -161,6 +161,37 @@ test('the stateful components report what the person does', async () => {
   await context.close();
 });
 
+test('the password field: the eye shows and hides what was typed, the field keeps the focus, and a form sent hides it', async () => {
+  const { page, errors, context } = await open();
+  const field = page.getByLabel('Password', { exact: true });
+  const eye = page.getByRole('button', { name: 'Mostra la password' });
+  await field.fill('tre-parole-4821');
+  assert.equal(await field.getAttribute('type'), 'password');
+  assert.equal(await eye.getAttribute('aria-pressed'), 'false');
+
+  await field.focus();
+  await eye.click();
+  assert.equal(await field.getAttribute('type'), 'text', 'the password shows');
+  assert.equal(await eye.getAttribute('aria-pressed'), 'true');
+  assert.equal(await field.inputValue(), 'tre-parole-4821', 'nothing typed is lost');
+  assert.ok(await field.evaluate((el) => el === document.activeElement), 'the field keeps the focus: the phone keeps its keyboard');
+
+  await eye.click();
+  assert.equal(await field.getAttribute('type'), 'password');
+
+  // Sent while it shows: it is hidden again before the browser reads the form.
+  await eye.click();
+  const sentAs = await page.evaluate(() => new Promise((resolve) => {
+    const form = document.querySelector('input[type="text"][autocapitalize="none"]').form;
+    form.addEventListener('submit', (event) => resolve(event.target.querySelector('.pb-input-group input').type), { once: true });
+    form.requestSubmit();
+  }));
+  assert.equal(sentAs, 'password', 'the form never leaves with the password as plain text');
+  assert.equal(await eye.getAttribute('aria-pressed'), 'false');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
 test('the sheet: Esc and a tap outside close it once each, the veil follows it, and removing it frees the page', async () => {
   const { page, errors, context } = await open();
   const sheet = page.locator('dialog.pb-sheet');

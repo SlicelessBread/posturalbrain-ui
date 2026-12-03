@@ -23,24 +23,34 @@ type VideoCardProps = {
   /** Not open to this person: a lock in place of the play button, no duration, named by `lockedLabel`. */
   locked?: boolean;
   lockedLabel?: string;
+  /** Already watched by this person: a tick on the still, said after the title by `watchedLabel`. */
+  watched?: boolean;
+  watchedLabel?: string;
   labels?: { watch?: (title: string) => string; favourite?: (title: string) => string };
   className?: string;
 };
 
 /** A video in a library: its still, its title and whether it is a favourite. */
-export function VideoCard({ title, meta, duration, href, linkAs: Link = 'a', thumbnail, favourite, onToggleFavourite, row, locked, lockedLabel = 'Riservato', labels, className }: VideoCardProps) {
+export function VideoCard({ title, meta, duration, href, linkAs: Link = 'a', thumbnail, favourite, onToggleFavourite, row, locked, lockedLabel = 'Riservato', watched, watchedLabel = 'già guardato', labels, className }: VideoCardProps) {
+  const seen = watched && !locked;
+  const watch = (labels?.watch ? labels.watch(title) : `Guarda: ${title}`) + (seen ? `, ${watchedLabel}` : '');
   return (
     <article className={cx('pb-video-card', row && 'pb-video-card--row', className)}>
       <Link
         className="pb-video-card__thumb"
         href={href}
-        aria-label={locked ? `${title}: ${lockedLabel}` : labels?.watch ? labels.watch(title) : `Guarda: ${title}`}
+        aria-label={locked ? `${title}: ${lockedLabel}` : watch}
       >
         {thumbnail}
         <span className={cx('pb-video-card__play', locked && 'pb-video-card__play--locked')} aria-hidden="true">
           <Icon name={locked ? 'lock' : 'play'} />
         </span>
         {duration && !locked ? <span className="pb-video-card__duration pb-num">{duration}</span> : null}
+        {seen ? (
+          <span className="pb-video-card__watched" aria-hidden="true">
+            <Icon name="check" size="sm" />
+          </span>
+        ) : null}
       </Link>
       <div className="pb-video-card__body">
         <h3 className="pb-video-card__title text-body-strong">{title}</h3>

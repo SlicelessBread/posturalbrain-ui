@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button, ConfirmDialog, DayList, DayListDay, EventChip, List, MoneyField, SearchField, SectionTitle, Segmented, Sheet, SortableList, Stack, Switch, Tabs, TextField, Toast, TreeRow, UploadZone, WeekColumns, type WeekDay } from 'posturalbrain-ui';
+import { Button, ConfirmDialog, DayList, DayListDay, EventChip, List, MoneyField, PasswordField, SearchField, SectionTitle, Segmented, Sheet, SortableList, Stack, Switch, Tabs, TextField, Toast, TreeRow, UploadZone, WeekColumns, type WeekDay } from 'posturalbrain-ui';
 
 const week: WeekDay[] = [
   { id: 'lun', weekday: 'Lun', day: 30, label: 'Lunedì 30 novembre, oggi, 1 evento', today: true, events: [{ kind: 'due', text: 'AC' }] },
@@ -47,6 +47,10 @@ export function Playground() {
         <Switch label="Notifiche sul telefono" description="Ogni mattina, per rate e percorsi in scadenza." checked={notify} onCheckedChange={setNotify} />
       </List>
       <SearchField label="Cerca un paziente" placeholder="Cerca un paziente" value={query} onChange={(event) => setQuery(event.target.value)} onClear={() => setQuery('')} />
+      <form className="pb-stack" onSubmit={(event) => event.preventDefault()}>
+        <PasswordField label="Password" autoComplete="off" />
+        <Button type="submit" variant="secondary">Entra</Button>
+      </form>
       <WeekColumns days={week} selected={day} onSelect={setDay} />
       <DayList>
         <DayListDay date={week.find((d) => d.id === day)?.label}>

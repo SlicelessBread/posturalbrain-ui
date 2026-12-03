@@ -128,6 +128,8 @@ html[data-pb-reflow] { display: none; }
 .pb-stack--tight { gap: var(--space-2); }
 .pb-stack--loose { gap: var(--space-6); }
 .pb-stack > * { min-width: 0; }
+/* Rows that would run together (a list of videos): a hairline between one and the next. */
+.pb-stack--divided > * + * { padding-top: var(--space-4); border-top: 1px solid var(--glass-border); }
 
 .pb-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; }
 .pb-row--between { justify-content: space-between; }
@@ -1394,6 +1396,9 @@ textarea.pb-input { resize: vertical; }
   to { transform: translateX(350%); }
 }
 
+/* A line under something else (how far a module is watched), not a bar on its own. */
+.pb-progress--thin { height: 4px; }
+
 .pb-progress--indeterminate > span {
   width: 30%;
   animation: pb-slide 1300ms ease-in-out infinite;
@@ -1812,6 +1817,20 @@ a.pb-video-card__thumb { color: var(--on-media); }
   font-weight: 600;
 }
 
+/* Already watched: a tick in the corner the duration leaves free (in a row the play disc is on the left). */
+.pb-video-card__watched {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--ok);
+  color: var(--bg-0);
+}
+
 .pb-video-card__body { display: grid; gap: 2px; min-width: 0; padding-top: 2px; }
 
 .pb-video-card__title {
@@ -1874,6 +1893,7 @@ a.pb-video-card__thumb { color: var(--on-media); }
 .pb-module-card__body { display: grid; gap: 2px; min-width: 0; }
 .pb-module-card__title { overflow-wrap: anywhere; }
 .pb-module-card__subtitle { color: var(--text-2); overflow-wrap: anywhere; }
+.pb-module-card__progress { display: grid; gap: var(--space-1); margin-top: var(--space-1); color: var(--text-2); }
 
 .pb-player { display: grid; gap: var(--space-3); margin: 0; min-width: 0; }
 
