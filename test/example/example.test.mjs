@@ -161,6 +161,27 @@ test('the stateful components report what the person does', async () => {
   await context.close();
 });
 
+test('the password field: the eye shows and hides what was typed, and the field keeps the focus', async () => {
+  const { page, errors, context } = await open();
+  const field = page.getByLabel('Password', { exact: true });
+  const eye = page.getByRole('button', { name: 'Mostra la password' });
+  await field.fill('tre-parole-4821');
+  assert.equal(await field.getAttribute('type'), 'password');
+  assert.equal(await eye.getAttribute('aria-pressed'), 'false');
+
+  await field.focus();
+  await eye.click();
+  assert.equal(await field.getAttribute('type'), 'text', 'the password shows');
+  assert.equal(await eye.getAttribute('aria-pressed'), 'true');
+  assert.equal(await field.inputValue(), 'tre-parole-4821', 'nothing typed is lost');
+  assert.ok(await field.evaluate((el) => el === document.activeElement), 'the field keeps the focus: the phone keeps its keyboard');
+
+  await eye.click();
+  assert.equal(await field.getAttribute('type'), 'password');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
 test('the sheet: Esc and a tap outside close it once each, the veil follows it, and removing it frees the page', async () => {
   const { page, errors, context } = await open();
   const sheet = page.locator('dialog.pb-sheet');

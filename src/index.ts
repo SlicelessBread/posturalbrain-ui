@@ -68,6 +68,7 @@ export type { YearBar } from './figures/YearBars';
 
 export type { FieldProps } from './forms/Field';
 export { TextField } from './forms/TextField';
+export { PasswordField } from './forms/PasswordField';
 export { Select } from './forms/Select';
 export { DateField } from './forms/DateField';
 export { MoneyField } from './forms/MoneyField';
