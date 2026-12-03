@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ComponentProps } from 'react';
+import { useEffect, useRef, useState, type ComponentProps } from 'react';
 import { IconButton } from '../actions/IconButton';
 import { Field, useField, type FieldProps } from './Field';
 
@@ -16,10 +16,27 @@ type PasswordFieldProps = FieldProps & {
  */
 export function PasswordField({ label, hideLabel, help, helpNumeric, error, showLabel = 'Mostra la password', className, ...rest }: PasswordFieldProps) {
   const [shown, setShown] = useState(false);
+  const group = useRef<HTMLSpanElement>(null);
   const { shell, control } = useField({ label, hideLabel, help, helpNumeric, error }, rest);
+
+  // A form sent while the password shows would hand it over as plain text: browsers keep what was
+  // typed in text fields to offer it again, and password managers look for a password field.
+  useEffect(() => {
+    const input = group.current?.querySelector('input');
+    const form = input?.form;
+    if (!shown || !input || !form) return;
+    const hide = () => {
+      // At once, before the browser reads the form: the state follows.
+      input.type = 'password';
+      setShown(false);
+    };
+    form.addEventListener('submit', hide, true);
+    return () => form.removeEventListener('submit', hide, true);
+  }, [shown]);
+
   return (
     <Field {...shell} className={className}>
-      <span className="pb-input-group">
+      <span className="pb-input-group" ref={group}>
         <input className="pb-input" type={shown ? 'text' : 'password'} autoCapitalize="none" autoCorrect="off" spellCheck={false} {...rest} {...control} />
         <IconButton
           variant="ghost"

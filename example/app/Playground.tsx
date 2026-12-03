@@ -47,7 +47,10 @@ export function Playground() {
         <Switch label="Notifiche sul telefono" description="Ogni mattina, per rate e percorsi in scadenza." checked={notify} onCheckedChange={setNotify} />
       </List>
       <SearchField label="Cerca un paziente" placeholder="Cerca un paziente" value={query} onChange={(event) => setQuery(event.target.value)} onClear={() => setQuery('')} />
-      <PasswordField label="Password" autoComplete="off" />
+      <form className="pb-stack" onSubmit={(event) => event.preventDefault()}>
+        <PasswordField label="Password" autoComplete="off" />
+        <Button type="submit" variant="secondary">Entra</Button>
+      </form>
       <WeekColumns days={week} selected={day} onSelect={setDay} />
       <DayList>
         <DayListDay date={week.find((d) => d.id === day)?.label}>

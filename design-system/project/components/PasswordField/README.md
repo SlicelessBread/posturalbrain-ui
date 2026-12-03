@@ -12,3 +12,6 @@ Il campo password raccoglie una password e la tiene nascosta mentre si scrive; l
 - Aiuto ed errore come nel campo di testo.
 
 Anche mostrata resta una password: la tastiera non la corregge e non mette la maiuscola all'inizio. Premere l'occhio non toglie il fuoco dal campo, così sul telefono la tastiera resta aperta.
+
+Se il modulo viene inviato mentre la password si vede, il campo torna nascosto prima dell'invio: il browser non la
+conserva tra i testi già scritti e il gestore delle password la riconosce.
