@@ -3,7 +3,7 @@
   --bg-0: #040817;
   --bg-1: #0a1631;
   --bg-2: #0f2145;
-  --glow: rgb(61 123 255 / 0.28);
+  --glow: rgb(61 123 255 / 0.46);
   --glass: rgb(255 255 255 / 0.07);
   --glass-strong: rgb(255 255 255 / 0.12);
   --glass-border: rgb(255 255 255 / 0.14);
@@ -15,13 +15,13 @@
   --text: #eef3ff;
   --text-2: #b4c1de;
   --text-3: #b0bcd6;
-  --accent: #93beff;
-  --accent-hi: #93beff;
-  --accent-strong: #5c93ff;
+  --accent: #a3c8ff;
+  --accent-hi: #a3c8ff;
+  --accent-strong: #6a9dff;
   --accent-soft: rgb(147 190 255 / 0.13);
   --on-accent: #04112b;
   --focus: #a9cbff;
-  --ok: #4fe3a5;
+  --ok: #3df0a0;
   --ok-soft: rgb(79 227 165 / 0.12);
   --warn: #ffc85c;
   --warn-soft: rgb(255 200 92 / 0.12);
@@ -32,7 +32,7 @@
   --media: #1a2c52;
   --media-scrim: rgb(0 0 0 / 0.6);
   --on-media: #ffffff;
-  --shadow-1: 0 10px 30px rgb(0 0 0 / 0.35);
+  --shadow-1: 0 12px 32px rgb(0 0 0 / 0.42);
   --shadow-2: 0 20px 50px rgb(0 0 0 / 0.5);
   --shadow-accent: 0 8px 22px rgb(92 147 255 / 0.35);
 }
@@ -40,7 +40,7 @@
   --bg-0: #f3f6fc;
   --bg-1: #e6edf9;
   --bg-2: #d5e1f5;
-  --glow: rgb(61 123 255 / 0.16);
+  --glow: rgb(61 123 255 / 0.23);
   --glass: rgb(255 255 255 / 0.72);
   --glass-strong: rgb(255 255 255 / 0.92);
   --glass-border: rgb(16 42 92 / 0.14);
@@ -52,13 +52,13 @@
   --text: #0e1b36;
   --text-2: #3f4d69;
   --text-3: #525f7a;
-  --accent: #1a53c4;
-  --accent-hi: #2c68e0;
-  --accent-strong: #1a4fc0;
-  --accent-soft: rgb(26 83 196 / 0.1);
+  --accent: #1648d6;
+  --accent-hi: #336fef;
+  --accent-strong: #1d4fe0;
+  --accent-soft: rgb(26 83 196 / 0.13);
   --on-accent: #ffffff;
   --focus: #1a4fc0;
-  --ok: #095e3a;
+  --ok: #09673f;
   --ok-soft: rgb(9 94 58 / 0.1);
   --warn: #6e4900;
   --warn-soft: rgb(110 73 0 / 0.11);
@@ -67,7 +67,7 @@
   --info: #155094;
   --info-soft: rgb(21 80 148 / 0.1);
   --media: #c3d3ef;
-  --shadow-1: 0 8px 24px rgb(22 48 104 / 0.1);
+  --shadow-1: 0 12px 30px rgb(22 48 104 / 0.17);
   --shadow-2: 0 18px 44px rgb(22 48 104 / 0.18);
   --shadow-accent: 0 8px 20px rgb(26 79 192 / 0.28);
 }
@@ -790,13 +790,12 @@ html[data-pb-reflow] { display: none; }
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   background: var(--glass);
-  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-1);
 }
 
 .pb-card--raised {
   padding: var(--space-5);
   background: var(--glass-strong);
-  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-1);
 }
 
 a.pb-card--interactive,
@@ -819,7 +818,7 @@ a.pb-card--interactive,
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   background: var(--glass);
-  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-1);
   color: var(--text);
   text-align: left;
 }
@@ -884,7 +883,7 @@ a.pb-card--interactive,
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   background: var(--glass);
-  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-1);
 }
 
 .pb-list > li + li { border-top: 1px solid var(--glass-border); }
@@ -1033,6 +1032,8 @@ a.pb-list-row:focus-visible { outline-offset: -3px; }
 }
 
 .pb-tree-row__state--on { background: var(--ok); }
+/* The word says what the dot says, in the dot's colour. */
+.pb-tree-row__state-word--on { color: var(--ok); font-weight: 600; }
 
 @media (prefers-reduced-motion: no-preference) {
   .pb-sortable[data-sorting] > li:not([data-dragging]) { transition: translate var(--pb-duration) var(--pb-ease); }
@@ -1938,6 +1939,7 @@ a.pb-event:active { background: var(--glass-strong); }
   background: var(--media) center / cover no-repeat;
   color: var(--on-media);
   text-decoration: none;
+  box-shadow: var(--shadow-1);
 }
 
 a.pb-video-card__thumb { color: var(--on-media); }
@@ -2027,6 +2029,7 @@ a.pb-video-card__thumb { color: var(--on-media); }
   border-radius: var(--radius-md);
   background: var(--media);
   color: var(--on-media);
+  box-shadow: var(--shadow-1);
 }
 
 .pb-module-card__media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

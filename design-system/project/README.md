@@ -44,7 +44,7 @@ POSTURALBRAIN è il linguaggio visivo delle app dello studio: il Client Manager 
 
 - Margine laterale di pagina e rientro dei riquadri: `--space-4`. Tra riquadri: `--space-3` o `--space-4`. Tra sezioni: `--space-6`.
 - `--radius-lg` per riquadri, fogli e liste; `--radius-md` per pulsanti, campi e anteprime; `--radius-sm` per etichette ed eventi; `--radius-pill` per pulsanti a icona, etichette selezionabili e avatar.
-- `--shadow-1` solo sui riquadri in rilievo, `--shadow-2` su ciò che galleggia, `--shadow-accent` solo sotto il pulsante principale.
+- `--shadow-1` su riquadri, elenchi, numeri in evidenza e immagini di moduli e video, `--shadow-2` su ciò che galleggia, `--shadow-accent` solo sotto il pulsante principale.
 
 ## Tocco, tastiera, movimento
 

@@ -312,7 +312,7 @@ test('UploadZone: several files may be chosen only when asked', () => {
 
 test('TreeRow: the state in words, an arrow only for what holds something, named after its item; a lock said in words', () => {
   const row = (props) => html(ui.TreeRow, { title: 'Respirazione', ...props });
-  assert.match(row({ published: true }), /pb-tree-row__state pb-tree-row__state--on" aria-hidden="true"><\/span>Pubblicato</);
+  assert.match(row({ published: true }), /pb-tree-row__state pb-tree-row__state--on" aria-hidden="true"><\/span><span class="pb-tree-row__state-word--on">Pubblicato<\/span></);
   assert.match(row({ published: false, meta: '3 contenuti' }), /pb-tree-row__state" aria-hidden="true"><\/span>Non pubblicato · 3 contenuti</);
   assert.match(row({ published: true }), /pb-tree-row__spacer/);
   assert.doesNotMatch(row({ published: true }), /aria-expanded/);

@@ -73,7 +73,7 @@ export function TreeRow({
         </span>
         <span className="pb-tree-row__meta text-label">
           <span className={cx('pb-tree-row__state', published && 'pb-tree-row__state--on')} aria-hidden="true" />
-          {state}
+          {published ? <span className="pb-tree-row__state-word--on">{state}</span> : state}
           {meta ? <> · {meta}</> : null}
         </span>
       </button>
