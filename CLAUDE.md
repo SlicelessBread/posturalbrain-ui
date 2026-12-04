@@ -51,6 +51,9 @@ run `build:previews`. `npm test` fails when a generated file is stale.
   `scripts/build-previews.mjs`. Only the cover is a hand-written fragment. Changing a component therefore changes
   the page: regenerate, then republish the changed files to the page. `components/bundle.js` is an empty namespace
   that must stay: without it the page shows every preview as a still picture (no preview script, no theme menu).
+  The page's pictures are uploads named by `design-system.json` (the index): read the published index right before
+  republishing it. The video app's icon is on the page only (`video.svg`, `video-512.png` in the index, no file
+  here): it comes from the practice's logo, which stays out of this public repository.
   The page cannot be opened from a session (bot check): what it really shows has to be confirmed by the owner.
 - **Example app** (`example/`): a Next 16 app that installs the packed archive the way a real app does. It is the
   only place where the components are hydrated and driven in a browser.
