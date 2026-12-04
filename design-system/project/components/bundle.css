@@ -636,13 +636,12 @@ html[data-pb-reflow] { display: none; }
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   background: var(--glass);
-  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-1);
 }
 
 .pb-card--raised {
   padding: var(--space-5);
   background: var(--glass-strong);
-  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-1);
 }
 
 a.pb-card--interactive,
@@ -665,7 +664,7 @@ a.pb-card--interactive,
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   background: var(--glass);
-  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-1);
   color: var(--text);
   text-align: left;
 }
@@ -730,7 +729,7 @@ a.pb-card--interactive,
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   background: var(--glass);
-  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-1);
 }
 
 .pb-list > li + li { border-top: 1px solid var(--glass-border); }
@@ -879,6 +878,8 @@ a.pb-list-row:focus-visible { outline-offset: -3px; }
 }
 
 .pb-tree-row__state--on { background: var(--ok); }
+/* The word says what the dot says, in the dot's colour. */
+.pb-tree-row__state-word--on { color: var(--ok); font-weight: 600; }
 
 @media (prefers-reduced-motion: no-preference) {
   .pb-sortable[data-sorting] > li:not([data-dragging]) { transition: translate var(--pb-duration) var(--pb-ease); }
@@ -1784,6 +1785,7 @@ a.pb-event:active { background: var(--glass-strong); }
   background: var(--media) center / cover no-repeat;
   color: var(--on-media);
   text-decoration: none;
+  box-shadow: var(--shadow-1);
 }
 
 a.pb-video-card__thumb { color: var(--on-media); }
@@ -1873,6 +1875,7 @@ a.pb-video-card__thumb { color: var(--on-media); }
   border-radius: var(--radius-md);
   background: var(--media);
   color: var(--on-media);
+  box-shadow: var(--shadow-1);
 }
 
 .pb-module-card__media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

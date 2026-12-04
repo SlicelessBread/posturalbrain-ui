@@ -164,5 +164,8 @@
   {"fg": "text-3", "bg": "glass-strong", "over": ["glass", "bg-2"], "min": 4.5},
   {"fg": "text-2", "bg": "glass-strong", "over": ["overlay", "bg-2"], "min": 4.5},
   {"fg": "text-3", "bg": "glass-strong", "over": ["overlay", "bg-2"], "min": 4.5},
-  {"fg": "control-border", "bg": "glass-strong", "over": ["glass", "bg-2"], "min": 3}
+  {"fg": "control-border", "bg": "glass-strong", "over": ["glass", "bg-2"], "min": 3},
+  {"fg": "text-2", "bg": "glow", "over": "bg-0", "min": 4.5},
+  {"fg": "text-3", "bg": "glow", "over": "bg-0", "min": 4.5},
+  {"fg": "accent", "bg": "glow", "over": "bg-0", "min": 4.5}
 ]
