@@ -41,6 +41,7 @@ test('layout helpers carry their class and pass everything else through', () => 
   assert.equal(html(ui.Frame), '<div class="pb-frame"></div>');
   assert.equal(html(ui.List), '<ul class="pb-list"></ul>');
   assert.equal(html(ui.List, { as: 'div' }), '<div class="pb-list"></div>');
+  assert.equal(html(ui.List, { plain: true }), '<ul class="pb-list pb-list--plain"></ul>');
 });
 
 test('IconButton: named by its label, optional dot, a link with href', () => {
