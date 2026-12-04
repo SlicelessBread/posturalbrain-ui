@@ -29,6 +29,7 @@ POSTURALBRAIN è il linguaggio visivo delle app dello studio: il Client Manager 
 ## Vetro e sfocatura
 
 - I riquadri sono vetro senza sfocatura: riempimento `--glass`, bordo `--glass-border` e un filo di luce `--glass-highlight` in alto. Campi e riquadri in rilievo usano `--glass-strong`.
+- Le linee tra elementi senza riquadro attorno (pila divisa, lista senza riquadro) usano `--divider`, più marcata di `--glass-border`: lì la linea separa da sola. Dentro un riquadro resta `--glass-border`.
 - La sfocatura vera (`--blur-bar`) è solo su barra in alto, barra in basso, fogli dal basso e messaggi temporanei, con i riempimenti `--bar` e `--overlay`. Il velo dietro i fogli usa `--scrim` con `--blur-scrim`.
 - Non aggiungere `backdrop-filter` altrove: una schermata con dieci riquadri sfocati scorre a scatti sul telefono.
 - Non annidare un riquadro in un altro.

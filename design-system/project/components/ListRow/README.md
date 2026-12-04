@@ -1,6 +1,6 @@
 La riga di lista è una voce di un elenco che porta al suo dettaglio: un paziente, un collaboratore, un post, una notifica.
 
-**Quando usarla.** Per elenchi di cose dello stesso tipo. Le righe stanno dentro una lista (`pb-list`), che è un unico riquadro con le righe separate da un filo. Tutta la riga è toccabile.
+**Quando usarla.** Per elenchi di cose dello stesso tipo. Le righe stanno dentro una lista (`pb-list`), che è un unico riquadro con le righe separate da un filo. Tutta la riga è toccabile. Dove le righe stanno tra elementi senza riquadro (i video di un modulo) la lista può perdere il suo (`pb-list--plain`): le righe si allineano al resto e le separa la linea più marcata `--divider`.
 
 **Quando no.** Per due o tre coppie etichetta-valore usa le coppie (`pb-kv`). Per elementi con un'anteprima grande, come i video, usa la scheda video.
 
