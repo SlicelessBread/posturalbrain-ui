@@ -366,10 +366,10 @@
   "Icone"
  ],
  "lastChange": {
-  "at": "2026-12-04T20:48:06Z",
+  "at": "2026-12-04T21:50:00Z",
   "by": "Jack",
   "via": "Claude Code",
-  "note": "v0.2.0: ombre, alone e accento più marcati, «Pubblicato» in verde; nel Marchio le icone delle tre app; sette icone mancanti aggiunte."
+  "note": "v0.3.0: colore «divider» per le linee senza riquadro attorno, lista senza riquadro (List plain)."
  },
  "layout": "files",
  "libraries": [],
