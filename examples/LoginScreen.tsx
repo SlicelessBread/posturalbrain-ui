@@ -1,6 +1,7 @@
 import { Button, Frame, LoginDivider, LoginForm, LoginScreen, TextField } from '../src';
+import { APP_ICON } from './app-icon';
 
-export const card = { group: 'Accesso', height: 660, subtitle: 'Password e Face ID' };
+export const card = { group: 'Accesso', height: 660, subtitle: 'Password e Face ID, con l\'icona dell\'app' };
 
 // The preview is static markup: keep the form from leaving the card when "Entra" is tapped.
 export const script = `
@@ -11,7 +12,7 @@ export const script = `
 export default function Example() {
   return (
     <Frame style={{ minHeight: '620px' }}>
-      <LoginScreen title="PosturalBrain" subtitle="Entra per vedere pazienti, percorsi e scadenze.">
+      <LoginScreen title="PosturalBrain" markSrc={APP_ICON} subtitle="Entra per vedere pazienti, percorsi e scadenze.">
         <LoginForm>
           {/* A sample value, so the card shows a filled field. */}
           <TextField label="Password" type="password" defaultValue="pianoforte-verde" autoComplete="current-password" />
