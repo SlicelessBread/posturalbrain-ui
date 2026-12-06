@@ -11,7 +11,8 @@ User-facing text and guides are in Italian; code, comments, commits and pull req
 - The repository is public: no real names of people or of a business, no logo that is not the system's own,
   no data, no secrets. Finding one is P0.
 - `ThemeScript` is an inline script made of constants only: nothing may let markup close the `<script>` early.
-- Components never build markup from strings (`dangerouslySetInnerHTML`) with a value an app passes.
+- `dangerouslySetInnerHTML` is used twice, with the package's own strings only (`Icon`: an icon picked by
+  name from the generated table; `ThemeScript`). Never with a value an app passes.
 - Tags are made only by `.github/workflows/release.yml`; a change to that workflow or to
   `scripts/release-version.mjs` is reviewed as P0 territory.
 
@@ -30,16 +31,18 @@ User-facing text and guides are in Italian; code, comments, commits and pull req
 - The entry (`src/index.ts`) has no `"use client"` and uses named re-exports; a file gets `"use client"` only
   if it holds state or creates handlers.
 - The package does not depend on Next (links come through `as` / `linkAs`) and never formats money or dates.
-- Anything that travels is inside `prefers-reduced-motion: no-preference`; real `backdrop-filter` only on
-  bars and overlays; `Sheet` and `ConfirmDialog` are real `<dialog>` elements.
-- Decorative marks and icons stay out of what is read aloud; controls have an accessible name.
+- Nothing travels with reduced motion. New movement is declared inside `prefers-reduced-motion:
+  no-preference`; older rules are stopped by the override under `.pb-app`, the class an app puts on its
+  `body`. Real `backdrop-filter` only on bars and overlays; `Sheet` and `ConfirmDialog` are real `<dialog>`s.
+- Decorative marks and icons stay out of what is read aloud; a control has an accessible name (`IconButton`
+  requires `label`; a `Button` takes it from its text).
 
 ### Tests
 
 - `npm run typecheck`, `npm test` and `npm run test:example` pass; there is no CI here, so the pull request
   says they were run.
-- A new component or class has an example in `examples/` (a test fails when a class is shown in no preview)
-  and a check in `test/components.test.mjs`.
+- A new class is shown in a preview (a test fails otherwise). A new component has an example in `examples/`
+  and a check in a test file: no test enforces this, so the reviewer does.
 - The pull request fills in the release advice (what, which number, why). Nothing is tagged automatically.
 
 ## Severity
