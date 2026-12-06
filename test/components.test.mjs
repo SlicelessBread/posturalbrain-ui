@@ -304,6 +304,10 @@ test('PlatformStatus words each status; LoginScreen is a frame for the app\'s ow
   assert.match(html(ui.PlatformStatus, { mark: 'FB', name: 'Facebook', status: 'failed', statusLabel: 'Scollegato' }), /Scollegato<\/span>/);
   assert.equal(html(ui.LoginForm, null, h(ui.LoginDivider)), '<form class="pb-login__form pb-stack"><span class="pb-login__or text-caption">oppure</span></form>');
   assert.match(html(ui.LoginScreen, { title: 'SociAll', mark: 'send' }, 'x'), /^<main class="pb-login"><span class="pb-login__mark" aria-hidden="true"><svg class="pb-icon pb-icon--lg"/);
+  // The app's own icon takes the glyph's place, and stays out of what is read aloud.
+  assert.match(html(ui.LoginScreen, { title: 'SociAll', markSrc: '/icons/icon-192.png' }, 'x'), /<main class="pb-login"><span class="pb-login__mark pb-login__mark--image" aria-hidden="true"><img src="\/icons\/icon-192\.png" alt=""\/><\/span><h1/);
+  assert.match(html(ui.TopBar, { brand: 'SociAll', mark: 'send', markSrc: '/icons/icon-192.png' }), /<div class="pb-topbar__brand"><span class="pb-topbar__mark pb-topbar__mark--image" aria-hidden="true"><img src="\/icons\/icon-192\.png" alt=""\/><\/span>SociAll<\/div>/);
+  assert.match(html(ui.TopBar, { brand: 'SociAll', mark: 'send' }), /<span class="pb-topbar__mark" aria-hidden="true"><svg/);
 });
 
 test('UploadZone: several files may be chosen only when asked', () => {

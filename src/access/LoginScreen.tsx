@@ -8,16 +8,22 @@ type LoginScreenProps = {
   title: ReactNode;
   subtitle?: ReactNode;
   mark?: IconInput;
+  /** The app's own icon, a square picture drawn in place of `mark`. */
+  markSrc?: string;
   /** A `LoginForm` with the fields and buttons of this app. */
   children: ReactNode;
   className?: string;
 };
 
 /** The screen a person meets before signing in: who they are entering, and how. */
-export function LoginScreen({ title, subtitle, mark = 'activity', children, className }: LoginScreenProps) {
+export function LoginScreen({ title, subtitle, mark = 'activity', markSrc, children, className }: LoginScreenProps) {
   return (
     <main className={cx('pb-login', className)}>
-      <span className="pb-login__mark" aria-hidden="true">{renderIcon(mark, 'lg')}</span>
+      {markSrc ? (
+        <span className="pb-login__mark pb-login__mark--image" aria-hidden="true"><img src={markSrc} alt="" /></span>
+      ) : (
+        <span className="pb-login__mark" aria-hidden="true">{renderIcon(mark, 'lg')}</span>
+      )}
       <h1 className="text-display">{title}</h1>
       {subtitle ? <p className="pb-muted">{subtitle}</p> : null}
       {children}

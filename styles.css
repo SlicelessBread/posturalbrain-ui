@@ -581,6 +581,19 @@ html[data-pb-reflow] { display: none; }
   color: var(--on-accent);
 }
 
+/* The app's own icon in place of the glyph: a square picture, cut by the mark's corners. */
+/* Two classes each: the sign-in mark's own rule comes later in this file and would win otherwise. */
+.pb-topbar__mark.pb-topbar__mark--image,
+.pb-login__mark.pb-login__mark--image {
+  overflow: hidden;
+  background: none;
+  /* A thin edge over the picture: a dark icon would otherwise melt into the dark page. */
+  outline: 1px solid var(--glass-border);
+  outline-offset: -1px;
+}
+.pb-topbar__mark--image > img,
+.pb-login__mark--image > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
 .pb-topbar__actions { display: flex; align-items: center; gap: var(--space-1); }
 
 .pb-bottomnav {
